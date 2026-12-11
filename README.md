@@ -53,9 +53,9 @@ $ pyfishbase species.csv -o results.csv
 
 Output, `results.csv`: one row per input name, with FishBase column names:
 
-| input_name | Status | Synonymy | n_candidates | SpecCode | valid_name | n_stocks | StockCode | Level | FBname | DemersPelag | AnaCat | DepthRangeShallow | DepthRangeDeep | Length | LTypeMaxM | Fresh | Brack | Saltwater | Vulnerability | Importance | Aquarium | Dangerous | BodyShapeI | Author | FeedingType | DietTroph | FoodTroph | Troph | seTroph | MaxLengthTL | TempPrefMin | TempPrefMean | TempPrefMax | K | IUCN_Code | Resilience | EnvTemp | FoodI | FoodII | FoodIII |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Amphiprion ocellaris | accepted name | senior synonym | 1 | 6509 | Amphiprion ocellaris | 1 | 6830 | species in general | Clown anemonefish | reef-associated | non-migratory | 1 | 15 | 11.0 | TL | 0 | 0 | 1 | 10.0 | of no interest | commercial | harmless | fusiform / normal | Cuvier, 1830 | variable |  | 3.11 | 3.11 | 0.36 | 11.0 | 26.2 | 28.7 | 29.3 | 0.61 | LC | High | tropical | detritus; nekton; plants; zoobenthos; zooplankton | benth. crust.; cnidarians; … | amphipods; benth. copepods; … |
+| input_name | Status | Synonymy | n_candidates | SpecCode | valid_name | n_stocks | StockCode | Level | FBname | DemersPelag | AnaCat | DepthRangeShallow | DepthRangeDeep | Length | LTypeMaxM | Fresh | Brack | Saltwater | Vulnerability | Importance | Aquarium | Dangerous | BodyShapeI | FeedingType | DietTroph | FoodTroph | Troph | seTroph | MaxLengthTL | TempPrefMin | TempPrefMean | TempPrefMax | K | IUCN_Code | Resilience | EnvTemp | FoodI | FoodII | FoodIII |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Amphiprion ocellaris | accepted name | senior synonym | 1 | 6509 | Amphiprion ocellaris | 1 | 6830 | species in general | Clown anemonefish | reef-associated | non-migratory | 1 | 15 | 11.0 | TL | 0 | 0 | 1 | 10.0 | of no interest | commercial | harmless | fusiform / normal | variable |  | 3.11 | 3.11 | 0.36 | 11.0 | 26.2 | 28.7 | 29.3 | 0.61 | LC | High | tropical | detritus; nekton; plants; zoobenthos; zooplankton | benth. crust.; cnidarians; … | amphipods; benth. copepods; … |
 
 ## Configuration
 
