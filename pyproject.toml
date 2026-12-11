@@ -1,0 +1,21 @@
+[project]
+name = "pyfishbase"
+version = "0.1.0"
+description = "Query scientific names against FishBase: name status, species metadata, ecology and diet."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pandas>=2.1",
+    "pyarrow>=10",
+]
+
+[project.scripts]
+pyfishbase = "pyfishbase.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.11,<0.12"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+source-exclude = ["**/.DS_Store"]
+wheel-exclude = ["**/.DS_Store"]
