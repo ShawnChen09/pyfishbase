@@ -1,0 +1,22 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Type checker cache
+.mypy_cache/
+
+# FishBase download cache
+fishbase/
+
+# Default CLI output
+fishbase_results.csv
+
+# macOS
+.DS_Store
