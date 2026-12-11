@@ -51,17 +51,17 @@ $ pyfishbase species.csv -o results.csv
 1 names -> results.csv ({'accepted name': 1})
 ```
 
-Output, `results.csv`: one row per input name:
+Output, `results.csv`: one row per input name, with FishBase column names:
 
-| input_name | name_status | synonymy | n_candidates | SpecCode | valid_name | common_name | habitat_zone | migration | DepthRangeShallow | DepthRangeDeep | feeding_type | diet_troph | food_troph | FoodI | FoodII | FoodIII |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Amphiprion ocellaris | accepted name | senior synonym | 1 | 6509 | Amphiprion ocellaris | Clown anemonefish | reef-associated | non-migratory | 1 | 15 | variable | | 3.11 | detritus; nekton; plants; zoobenthos; zooplankton | benth. crust.; cnidarians; … | amphipods; benth. copepods; … |
+| input_name | Status | Synonymy | n_candidates | SpecCode | valid_name | n_stocks | StockCode | Level | FBname | DemersPelag | AnaCat | DepthRangeShallow | DepthRangeDeep | Length | LTypeMaxM | Fresh | Brack | Saltwater | Vulnerability | Importance | Aquarium | Dangerous | BodyShapeI | Author | FeedingType | DietTroph | FoodTroph | Troph | seTroph | MaxLengthTL | TempPrefMin | TempPrefMean | TempPrefMax | K | IUCN_Code | Resilience | EnvTemp | FoodI | FoodII | FoodIII |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Amphiprion ocellaris | accepted name | senior synonym | 1 | 6509 | Amphiprion ocellaris | 1 | 6830 | species in general | Clown anemonefish | reef-associated | non-migratory | 1 | 15 | 11.0 | TL | 0 | 0 | 1 | 10.0 | of no interest | commercial | harmless | fusiform / normal | Cuvier, 1830 | variable |  | 3.11 | 3.11 | 0.36 | 11.0 | 26.2 | 28.7 | 29.3 | 0.61 | LC | High | tropical | detritus; nekton; plants; zoobenthos; zooplankton | benth. crust.; cnidarians; … | amphipods; benth. copepods; … |
 
 ## Configuration
 
 Default settings are in `src/pyfishbase/conf/`.
 
-Edit those to change the defaults, or override the column settings per call by keyword, e.g., `species_cols={"FBname": "common_name", "Length": "max_length_cm", ...}`.
+Edit those to change the defaults, or override the column settings per call by keyword, e.g., `report_cols={"species": ["FBname", "Length"], "ecology": [], "estimate": ["Troph"], "stocks": ["IUCN_Code"]}`.
 
 ## Links
 
