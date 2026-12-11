@@ -21,6 +21,7 @@ columns = read("columns.conf")
 FISHBASE_URL: str = source["url"]
 
 STATUS_RANK: dict[str, int] = columns["status_rank"]
-SPECIES_COLS: dict[str, str] = columns["species_cols"]
+LEVEL_RANK: dict[str, int] = columns["level_rank"]
+REPORT_COLS: dict[str, list[str]] = columns["report_cols"]
 FOOD_COLS: list[str] = columns["food_cols"]
 TABLES: dict[str, list[str]] = columns["tables"]

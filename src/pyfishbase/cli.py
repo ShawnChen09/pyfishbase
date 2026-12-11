@@ -1,5 +1,3 @@
-"""Command line: pyfishbase SpeciesList.csv -o results.csv"""
-
 import argparse
 
 import pandas as pd
@@ -35,6 +33,12 @@ def main(argv: list[str] | None = None) -> None:
         default="./fishbase",
         help="download cache; each release goes in <cache-dir>/<version> (default: ./fishbase)",
     )
+    p.add_argument(
+        "--species-rows",
+        choices=["single", "single_avg", "all"],
+        default="single",
+        help="`single`: one row per name; `single_avg`: one row per name, numbers averaged over stocks; `all`: one row per name and stock (default: single)",
+    )
     args = vars(p.parse_args(argv))
     input_csv, column, output = (
         args.pop("input"),
@@ -45,7 +49,7 @@ def main(argv: list[str] | None = None) -> None:
     names = pd.read_csv(input_csv)[column].dropna().to_list()
     df = query_fishbase(names, **args)
     df.to_csv(output, index=False)
-    print(f"{len(df)} names -> {output} ({df['name_status'].value_counts().to_dict()})")
+    print(f"{len(df)} names -> {output} ({df['Status'].value_counts().to_dict()})")
 
 
 if __name__ == "__main__":

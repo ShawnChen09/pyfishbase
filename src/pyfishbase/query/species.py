@@ -2,6 +2,8 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from .per_species import per_species
+
 if TYPE_CHECKING:
     from collections.abc import Collection
 
@@ -9,16 +11,10 @@ if TYPE_CHECKING:
 
 
 def species_metadata(
-    species: pd.DataFrame, codes: Collection[int], species_cols: dict[str, str]
+    species: pd.DataFrame, codes: Collection[int], cols: list[str]
 ) -> pd.DataFrame:
-    numeric = species.select_dtypes("number")
-    int_cols = [c for c in numeric if (numeric[c].dropna() % 1 == 0).all()]
-    species = species[species["SpecCode"].isin(codes)]
-    metadata = (
-        species.astype({c: "Int64" for c in int_cols})
-        .assign(valid_name=species["Genus"] + " " + species["Species"])
-        .rename(columns=species_cols)[
-            ["SpecCode", "valid_name", *species_cols.values()]
-        ]
-    )
+    selected = per_species(species, codes, ["SpecCode", "Genus", "Species", *cols])
+    metadata = selected.assign(
+        valid_name=selected["Genus"] + " " + selected["Species"]
+    )[["SpecCode", "valid_name", *cols]]
     return metadata

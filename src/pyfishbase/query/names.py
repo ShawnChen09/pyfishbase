@@ -35,10 +35,9 @@ def resolve_names(
         matches.sort_values(["input_name", "rank", "SpecCode"])
         .drop_duplicates("input_name")
         .join(n_candidates, on="input_name")
-        .rename(columns={"Status": "name_status", "Synonymy": "synonymy"})
-        .assign(name_status=lambda d: d["name_status"].fillna("not found"))
+        .assign(Status=lambda d: d["Status"].fillna("not found"))
         .astype({"SpecCode": "Int64"})[
-            ["input_name", "name_status", "synonymy", "n_candidates", "SpecCode"]
+            ["input_name", "Status", "Synonymy", "n_candidates", "SpecCode"]
         ]
     )
     return resolved
